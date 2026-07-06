@@ -85,7 +85,16 @@ section:nth-of-type(5){animation-delay:.24s}
 .sec-head{
   display:flex;align-items:baseline;gap:14px;margin-bottom:14px;
   border-bottom:1px solid var(--line);padding-bottom:8px;
+  cursor:pointer;user-select:none;
 }
+.sec-head:hover .sec-title{color:var(--volt)}
+.sec-arrow{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--volt);
+  transition:transform .25s;display:inline-block;
+}
+section.collapsed .sec-arrow{transform:rotate(-90deg)}
+section.collapsed > *:not(.sec-head){display:none}
+section.collapsed .sec-head{margin-bottom:0}
 .sec-num{
   font-family:'Anton',sans-serif;font-size:26px;color:var(--volt);
 }
@@ -636,6 +645,23 @@ function importData(input){
   reader.readAsText(file);
   input.value='';
 }
+
+// ---------- collapsible sections ----------
+const collState = JSON.parse(localStorage.getItem('ui_collapsed') || '{}');
+document.querySelectorAll('section').forEach((sec,i)=>{
+  const head=sec.querySelector('.sec-head');
+  if(!head) return;
+  const arrow=document.createElement('span');
+  arrow.className='sec-arrow';
+  arrow.textContent='▼';
+  head.appendChild(arrow);
+  if(collState[i]) sec.classList.add('collapsed');
+  head.onclick=()=>{
+    sec.classList.toggle('collapsed');
+    collState[i]=sec.classList.contains('collapsed');
+    localStorage.setItem('ui_collapsed', JSON.stringify(collState));
+  };
+});
 
 renderP(); renderW(); renderTabs(); renderGym(); renderChk(); updateStreak();
 highlightNow(); setInterval(highlightNow, 60000);
