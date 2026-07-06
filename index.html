@@ -655,7 +655,8 @@ document.querySelectorAll('section').forEach((sec,i)=>{
   arrow.className='sec-arrow';
   arrow.textContent='▼';
   head.appendChild(arrow);
-  if(collState[i]) sec.classList.add('collapsed');
+  // default: collapsed, unless user explicitly opened it before
+  if(collState[i] !== false) sec.classList.add('collapsed');
   head.onclick=()=>{
     sec.classList.toggle('collapsed');
     collState[i]=sec.classList.contains('collapsed');
